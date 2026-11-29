@@ -45,10 +45,12 @@ export const AppProvider = ({ children }) => {
           setFertilizers(data);
         }
       } else {
-        console.error("Failed to fetch products from backend");
+        console.warn(`Backend API returned status ${res.status}. Using fallback product catalog.`);
+        setFertilizers(seedProducts);
       }
     } catch (error) {
-      console.error("Error connecting to backend API:", error);
+      console.warn("Backend API unreachable (using fallback product catalog):", error?.message || error);
+      setFertilizers(seedProducts);
     }
   };
 
