@@ -1,0 +1,48 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: agro_mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: agro_secure_pass_2026
+      MYSQL_DATABASE: agrosystem
+    volumes:
+      - mysql_data:/var/lib/mysql
+    ports:
+      - "3306:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-pagro_secure_pass_2026"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: agro_backend
+    restart: always
+    ports:
+      - "5000:5000"
+      - "80:5000"
+    environment:
+      PORT: 5000
+      NODE_ENV: production
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASSWORD: agro_secure_pass_2026
+      DB_NAME: agrosystem
+      AUTO_SEED: "true"
+      IMGBB_API_KEY: 970ff5b1b7074e586c6c30edf1a0c9ce
+    volumes:
+      - baileys_data:/app/baileys_auth
+      - uploads_data:/app/uploads
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+volumes:
+  mysql_data:
+  baileys_data:
+  uploads_data:
