@@ -1,28 +1,56 @@
 const mysql = require('mysql2/promise');
 require('dotenv').config();
 
-const dbConfig = {
-  host: process.env.DB_HOST || 'localhost',
-  user: process.env.DB_USER || 'root',
-  password: process.env.DB_PASSWORD || '',
-};
+function getDbConfig() {
+  if (process.env.DATABASE_URL) {
+    try {
+      const url = new URL(process.env.DATABASE_URL);
+      const useSsl = process.env.DB_SSL === 'true' || url.searchParams.get('ssl') !== null || (process.env.NODE_ENV === 'production' && url.hostname !== 'localhost');
+      return {
+        host: url.hostname,
+        port: parseInt(url.port, 10) || 3306,
+        user: decodeURIComponent(url.username),
+        password: decodeURIComponent(url.password),
+        database: url.pathname.replace(/^\//, '') || process.env.DB_NAME || 'agrosystem',
+        ssl: useSsl ? { rejectUnauthorized: false } : undefined
+      };
+    } catch (err) {
+      console.warn("Invalid DATABASE_URL, falling back to individual env variables:", err.message);
+    }
+  }
+
+  const useSsl = process.env.DB_SSL === 'true' || (process.env.NODE_ENV === 'production' && process.env.DB_HOST && process.env.DB_HOST !== 'localhost');
+  return {
+    host: process.env.DB_HOST || 'localhost',
+    port: parseInt(process.env.DB_PORT, 10) || 3306,
+    user: process.env.DB_USER || 'root',
+    password: process.env.DB_PASSWORD || '',
+    database: process.env.DB_NAME || 'agrosystem',
+    ssl: useSsl ? { rejectUnauthorized: false } : undefined
+  };
+}
 
 let pool;
 
 async function initDB() {
   try {
-    // 1. Connect without database to create it if it doesn't exist
-    const connection = await mysql.createConnection(dbConfig);
-    const dbName = process.env.DB_NAME || 'agrosystem';
-    
-    await connection.query(`CREATE DATABASE IF NOT EXISTS \`${dbName}\`;`);
-    console.log(`Database \`${dbName}\` ensured.`);
-    await connection.end();
+    const config = getDbConfig();
+    const dbName = config.database;
 
-    // 2. Connect to the created database using a pool
+    // 1. Try to ensure database exists (if user has CREATE DATABASE permission)
+    try {
+      const { database, ...connectConfigWithoutDb } = config;
+      const connection = await mysql.createConnection(connectConfigWithoutDb);
+      await connection.query(`CREATE DATABASE IF NOT EXISTS \`${dbName}\`;`);
+      console.log(`Database \`${dbName}\` ensured.`);
+      await connection.end();
+    } catch (e) {
+      console.log(`[DB] Direct database creation skipped: ${e.message}. Connecting directly to \`${dbName}\`...`);
+    }
+
+    // 2. Connect to the database using a pool
     pool = mysql.createPool({
-      ...dbConfig,
-      database: dbName,
+      ...config,
       waitForConnections: true,
       connectionLimit: 10,
       queueLimit: 0,
@@ -78,10 +106,10 @@ async function initDB() {
     } catch (e) {}
     console.log("Products table ensured.");
 
-    // 5. Auto-seed products only if AUTO_SEED=true
+    // 5. Auto-seed products if table is empty
     const [countRows] = await pool.query("SELECT COUNT(*) AS count FROM products");
-    if (countRows[0].count === 0 && process.env.AUTO_SEED === 'true') {
-      console.log("Products table is empty and AUTO_SEED=true. Seeding from seed.sql...");
+    if (countRows[0].count === 0 && (process.env.AUTO_SEED === 'true' || !process.env.AUTO_SEED)) {
+      console.log("Products table is empty. Seeding default products from seed.sql...");
       const fs = require('fs');
       const path = require('path');
       const sqlFile = path.join(__dirname, '..', 'seed.sql');
