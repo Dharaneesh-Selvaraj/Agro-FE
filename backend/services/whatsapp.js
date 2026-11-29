@@ -98,6 +98,39 @@ async function initWhatsApp() {
   }
 }
 
+async function logoutWhatsApp() {
+  console.log('[Baileys] Logging out WhatsApp session...');
+  try {
+    if (sock) {
+      try {
+        await sock.logout();
+      } catch (err) {
+        console.warn('[Baileys] sock.logout() warning:', err.message);
+      }
+      try {
+        sock.end();
+      } catch (e) {}
+      sock = null;
+    }
+  } catch (e) {
+    console.warn('[Baileys] Error during socket teardown:', e.message);
+  }
+
+  try {
+    if (fs.existsSync(AUTH_DIR)) {
+      fs.rmSync(AUTH_DIR, { recursive: true, force: true });
+      console.log('[Baileys] Session credentials deleted successfully.');
+    }
+  } catch (err) {
+    console.warn('[Baileys] Could not remove auth directory:', err.message);
+  }
+
+  isReady = false;
+  currentQrCode = null;
+  connectionStatus = 'INITIALIZING';
+  await initWhatsApp();
+}
+
 async function restartWhatsApp() {
   console.log('[Baileys] Restarting WhatsApp client...');
   try {
@@ -212,5 +245,5 @@ async function checkIsWhatsApp(number) {
   }
 }
 
-module.exports = { initWhatsApp, restartWhatsApp, sendMessage, getWhatsAppStatus, formatPhoneNumber, checkIsWhatsApp };
+module.exports = { initWhatsApp, restartWhatsApp, logoutWhatsApp, sendMessage, getWhatsAppStatus, formatPhoneNumber, checkIsWhatsApp };
 

@@ -19,6 +19,7 @@ export default function WhatsAppPromoPage() {
   
   const [isSending, setIsSending] = useState(false);
   const [isRestartingWa, setIsRestartingWa] = useState(false);
+  const [isLoggingOutWa, setIsLoggingOutWa] = useState(false);
   const [waStatus, setWaStatus] = useState("INITIALIZING");
   const [waQr, setWaQr] = useState(null);
 
@@ -61,6 +62,31 @@ export default function WhatsAppPromoPage() {
       alert("Failed to restart WhatsApp client.");
     } finally {
       setIsRestartingWa(false);
+    }
+  };
+
+  const handleLogoutWhatsApp = async () => {
+    if (!confirm("Are you sure you want to log out and unlink this WhatsApp account? You will need to scan the QR code again to reconnect.")) {
+      return;
+    }
+    setIsLoggingOutWa(true);
+    try {
+      const res = await fetch(`${API_BASE}/api/whatsapp/logout`, {
+        method: "POST"
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        setWaStatus("INITIALIZING");
+        setWaQr(null);
+        setTimeout(fetchStatus, 2000);
+      } else {
+        alert("Failed to log out WhatsApp: " + (data.error || "Unknown error"));
+      }
+    } catch (e) {
+      console.error(e);
+      alert("Error connecting to backend to log out WhatsApp.");
+    } finally {
+      setIsLoggingOutWa(false);
     }
   };
 
@@ -167,19 +193,30 @@ export default function WhatsAppPromoPage() {
           
           {/* WhatsApp Connection Status Panel */}
           <div className="mb-8 p-6 rounded-2xl bg-white/50 dark:bg-black/30 border border-blue-200 dark:border-blue-800 shadow-inner">
-            <div className="flex justify-between items-center mb-4">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 gap-2">
               <h3 className="text-xl font-bold text-blue-900 dark:text-blue-200 flex items-center gap-2">
                 📱 WhatsApp Connection Status
               </h3>
-              <button
-                type="button"
-                onClick={handleRestartWhatsApp}
-                disabled={isRestartingWa}
-                className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-blue-100 hover:bg-blue-200 text-blue-800 dark:bg-blue-900 dark:text-blue-200 transition-colors"
-                title="Restart WhatsApp engine and get fresh QR code"
-              >
-                {isRestartingWa ? "Restarting..." : "🔄 Refresh / Restart QR"}
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleRestartWhatsApp}
+                  disabled={isRestartingWa || isLoggingOutWa}
+                  className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-blue-100 hover:bg-blue-200 text-blue-800 dark:bg-blue-900 dark:text-blue-200 transition-colors"
+                  title="Restart WhatsApp engine and get fresh QR code"
+                >
+                  {isRestartingWa ? "Restarting..." : "🔄 Refresh / Restart QR"}
+                </button>
+                <button
+                  type="button"
+                  onClick={handleLogoutWhatsApp}
+                  disabled={isRestartingWa || isLoggingOutWa}
+                  className="text-xs font-bold px-3 py-1.5 rounded-lg bg-red-100 hover:bg-red-200 text-red-700 dark:bg-red-950/50 dark:hover:bg-red-900/60 dark:text-red-300 border border-red-200 dark:border-red-800 transition-colors flex items-center gap-1 shadow-sm"
+                  title="Log out and unlink WhatsApp account"
+                >
+                  {isLoggingOutWa ? "Logging out..." : "🚪 Logout / Unlink"}
+                </button>
+              </div>
             </div>
             
             {waQr && waStatus !== "READY" && waStatus !== "SYNCING" && waStatus !== "AUTHENTICATED" ? (
@@ -191,8 +228,18 @@ export default function WhatsAppPromoPage() {
                 <p className="text-sm text-gray-500 mt-3">Open WhatsApp {">"} Linked Devices {">"} Link a Device</p>
               </div>
             ) : waStatus === "READY" ? (
-              <div className="flex items-center gap-3 text-green-600 dark:text-green-400 font-bold text-lg">
-                <span className="text-3xl">✅</span> Connected & Ready to Send!
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-3 bg-green-50/80 dark:bg-green-950/40 rounded-xl border border-green-200 dark:border-green-800">
+                <div className="flex items-center gap-3 text-green-600 dark:text-green-400 font-bold text-lg">
+                  <span className="text-3xl">✅</span> Connected & Ready to Send!
+                </div>
+                <button
+                  type="button"
+                  onClick={handleLogoutWhatsApp}
+                  disabled={isLoggingOutWa}
+                  className="text-xs font-bold px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white transition-all shadow flex items-center gap-1.5"
+                >
+                  {isLoggingOutWa ? "Logging out..." : "🚪 Logout Account"}
+                </button>
               </div>
             ) : (waStatus === "SYNCING" || waStatus === "AUTHENTICATED") ? (
               <div className="flex items-center gap-3 text-blue-600 dark:text-blue-400 font-semibold">

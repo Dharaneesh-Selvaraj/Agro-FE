@@ -77,6 +77,16 @@ app.post('/api/whatsapp/restart', async (req, res) => {
   }
 });
 
+app.post('/api/whatsapp/logout', async (req, res) => {
+  const { logoutWhatsApp } = require('./services/whatsapp');
+  try {
+    await logoutWhatsApp();
+    res.status(200).json({ success: true, message: 'WhatsApp session logged out successfully.' });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
 // Initialize Database and Services, then start server
 async function startServer() {
   console.log("Starting server initialization...");
