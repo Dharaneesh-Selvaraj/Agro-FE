@@ -246,12 +246,30 @@ export default function WhatsAppPromoPage() {
                 <span className="animate-spin text-2xl">🔄</span> Authenticated! Syncing chats with phone... Please wait a few seconds before sending.
               </div>
             ) : waStatus === "DISCONNECTED" ? (
-              <div className="flex items-center gap-3 text-red-600 font-bold">
-                <span className="text-3xl">❌</span> Disconnected. Click Refresh above.
+              <div className="flex flex-col items-center justify-center p-6 bg-red-50/60 dark:bg-red-950/20 rounded-xl border border-red-200 dark:border-red-800 text-center gap-3">
+                <div className="flex items-center gap-2 text-red-600 font-bold text-base">
+                  <span className="text-2xl">❌</span> WhatsApp is disconnected
+                </div>
+                <p className="text-xs text-gray-600 dark:text-gray-400">
+                  Click the button below to initialize WhatsApp and generate a fresh QR code.
+                </p>
+                <button
+                  type="button"
+                  onClick={handleRestartWhatsApp}
+                  disabled={isRestartingWa}
+                  className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-5 py-2.5 rounded-xl text-xs transition shadow-md flex items-center gap-2"
+                >
+                  {isRestartingWa ? "Connecting..." : "📲 Connect & Generate QR Code"}
+                </button>
               </div>
             ) : (
-              <div className="flex items-center gap-3 text-yellow-600 dark:text-yellow-400 font-semibold">
-                <span className="animate-spin text-2xl">⏳</span> Starting up WhatsApp engine...
+              <div className="flex flex-col items-center justify-center p-6 bg-yellow-50/60 dark:bg-yellow-950/20 rounded-xl border border-yellow-200 dark:border-yellow-800 text-center gap-2">
+                <div className="flex items-center gap-3 text-yellow-700 dark:text-yellow-400 font-semibold text-sm">
+                  <span className="animate-spin text-xl">⏳</span> Generating WhatsApp QR code...
+                </div>
+                <p className="text-xs text-gray-500 dark:text-gray-400">
+                  Connecting to WhatsApp network. The QR code will appear here in a few seconds.
+                </p>
               </div>
             )}
           </div>

@@ -11,6 +11,30 @@ let currentQrCode = null;
 let connectionStatus = 'INITIALIZING'; // INITIALIZING, NEEDS_SCAN, AUTHENTICATED, READY, DISCONNECTED
 const AUTH_DIR = path.join(process.cwd(), 'baileys_auth');
 
+// Ensure directory exists
+if (!fs.existsSync(AUTH_DIR)) {
+  fs.mkdirSync(AUTH_DIR, { recursive: true });
+}
+
+// Safely clear credentials without deleting the mounted directory itself (prevents Docker EBUSY error)
+function clearAuthDir() {
+  try {
+    if (fs.existsSync(AUTH_DIR)) {
+      const files = fs.readdirSync(AUTH_DIR);
+      for (const file of files) {
+        try {
+          fs.rmSync(path.join(AUTH_DIR, file), { recursive: true, force: true });
+        } catch (e) {
+          console.warn(`[Baileys] Error removing auth file ${file}:`, e.message);
+        }
+      }
+      console.log('[Baileys] Cleared auth credentials successfully.');
+    }
+  } catch (err) {
+    console.warn('[Baileys] Could not clear auth directory:', err.message);
+  }
+}
+
 async function initWhatsApp() {
   console.log('[Baileys] Initializing WhatsApp engine (Browserless, direct WebSocket)...');
   connectionStatus = 'INITIALIZING';
@@ -39,7 +63,7 @@ async function initWhatsApp() {
       const { connection, lastDisconnect, qr } = update;
 
       if (qr) {
-        console.log('SCAN THE QR CODE BELOW WITH WHATSAPP:');
+        console.log('[Baileys] Received QR code from WhatsApp server!');
         qrcode.generate(qr, { small: true });
 
         try {
@@ -78,13 +102,9 @@ async function initWhatsApp() {
           }, 3000);
         } else {
           console.log('[Baileys] Session logged out. Wiping credentials for clean QR...');
-          connectionStatus = 'DISCONNECTED';
+          connectionStatus = 'NEEDS_SCAN';
           currentQrCode = null;
-          try {
-            if (fs.existsSync(AUTH_DIR)) {
-              fs.rmSync(AUTH_DIR, { recursive: true, force: true });
-            }
-          } catch (e) {}
+          clearAuthDir();
           setTimeout(() => {
             initWhatsApp();
           }, 2000);
@@ -95,36 +115,30 @@ async function initWhatsApp() {
   } catch (err) {
     console.error('[Baileys] Initialization error:', err);
     connectionStatus = 'DISCONNECTED';
+    // Auto retry in 5s if initialization fails
+    setTimeout(() => {
+      if (!isReady && connectionStatus === 'DISCONNECTED') {
+        initWhatsApp();
+      }
+    }, 5000);
   }
 }
 
 async function logoutWhatsApp() {
   console.log('[Baileys] Logging out WhatsApp session...');
-  try {
-    if (sock) {
-      try {
-        await sock.logout();
-      } catch (err) {
-        console.warn('[Baileys] sock.logout() warning:', err.message);
-      }
-      try {
-        sock.end();
-      } catch (e) {}
-      sock = null;
+  if (sock) {
+    try {
+      sock.ev.removeAllListeners('connection.update');
+      sock.ev.removeAllListeners('creds.update');
+      await sock.logout().catch(() => {});
+      sock.end();
+    } catch (err) {
+      console.warn('[Baileys] Error during socket teardown:', err.message);
     }
-  } catch (e) {
-    console.warn('[Baileys] Error during socket teardown:', e.message);
+    sock = null;
   }
 
-  try {
-    if (fs.existsSync(AUTH_DIR)) {
-      fs.rmSync(AUTH_DIR, { recursive: true, force: true });
-      console.log('[Baileys] Session credentials deleted successfully.');
-    }
-  } catch (err) {
-    console.warn('[Baileys] Could not remove auth directory:', err.message);
-  }
-
+  clearAuthDir();
   isReady = false;
   currentQrCode = null;
   connectionStatus = 'INITIALIZING';
@@ -133,24 +147,18 @@ async function logoutWhatsApp() {
 
 async function restartWhatsApp() {
   console.log('[Baileys] Restarting WhatsApp client...');
-  try {
-    if (sock) {
+  if (sock) {
+    try {
+      sock.ev.removeAllListeners('connection.update');
+      sock.ev.removeAllListeners('creds.update');
       sock.end();
-      sock = null;
+    } catch (e) {
+      console.warn('[Baileys] Socket close warning:', e.message);
     }
-  } catch (e) {
-    console.warn('[Baileys] Socket close warning:', e.message);
+    sock = null;
   }
 
-  try {
-    if (fs.existsSync(AUTH_DIR)) {
-      fs.rmSync(AUTH_DIR, { recursive: true, force: true });
-      console.log('[Baileys] Removed stale session data');
-    }
-  } catch (err) {
-    console.warn('[Baileys] Could not remove auth directory:', err.message);
-  }
-
+  clearAuthDir();
   isReady = false;
   currentQrCode = null;
   connectionStatus = 'INITIALIZING';
@@ -158,16 +166,13 @@ async function restartWhatsApp() {
 }
 
 function getWhatsAppStatus() {
-  let status = connectionStatus;
   if (isReady) {
-    status = 'READY';
-  } else if (currentQrCode && status !== 'INITIALIZING') {
-    status = 'NEEDS_SCAN';
+    return { status: 'READY', qr: null };
   }
-  return {
-    status,
-    qr: currentQrCode
-  };
+  if (currentQrCode) {
+    return { status: 'NEEDS_SCAN', qr: currentQrCode };
+  }
+  return { status: connectionStatus, qr: null };
 }
 
 function formatPhoneNumber(number) {
@@ -182,9 +187,6 @@ function formatPhoneNumber(number) {
 
 /**
  * Sends a message to a specific number, optionally with an image
- * @param {string} number - The phone number (e.g., '919876543210' or '9876543210')
- * @param {string} text - The message content (or caption if image is provided)
- * @param {string} [imageUrl] - Optional URL of the image to send
  */
 async function sendMessage(number, text, imageUrl = null) {
   if (!sock || !isReady) {
@@ -199,13 +201,11 @@ async function sendMessage(number, text, imageUrl = null) {
 
     let response;
     if (imageUrl && imageUrl.trim()) {
-      // Send real native image with caption
       response = await sock.sendMessage(jid, {
         image: { url: imageUrl.trim() },
         caption: text
       });
     } else {
-      // Send text message
       response = await sock.sendMessage(jid, {
         text: text
       });
@@ -221,8 +221,6 @@ async function sendMessage(number, text, imageUrl = null) {
 
 /**
  * Checks if a specific phone number is registered on WhatsApp
- * @param {string} number - The phone number (e.g., '919876543210' or '9876543210')
- * @returns {Promise<{ exists: boolean, cleanNumber: string, jid: string }>}
  */
 async function checkIsWhatsApp(number) {
   if (!sock || !isReady) {
@@ -246,4 +244,3 @@ async function checkIsWhatsApp(number) {
 }
 
 module.exports = { initWhatsApp, restartWhatsApp, logoutWhatsApp, sendMessage, getWhatsAppStatus, formatPhoneNumber, checkIsWhatsApp };
-
