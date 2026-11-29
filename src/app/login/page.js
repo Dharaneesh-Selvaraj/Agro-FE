@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { useAppContext } from "@/context/AppContext";
 import Link from "next/link";
 
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || "";
+
 export default function LoginPage() {
   const [mode, setMode] = useState("whatsapp"); // 'whatsapp' or 'admin'
   const [step, setStep] = useState("phone"); // 'phone' or 'otp'
@@ -50,7 +52,7 @@ export default function LoginPage() {
     setLoading(true);
 
     try {
-      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || "https://agro-fe-production.up.railway.app"}/api/customers/send-otp`, {
+      const res = await fetch(`${API_BASE}/api/customers/send-otp`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ phone, name }),
@@ -87,7 +89,7 @@ export default function LoginPage() {
     setLoading(true);
 
     try {
-      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || "https://agro-fe-production.up.railway.app"}/api/customers/verify-otp`, {
+      const res = await fetch(`${API_BASE}/api/customers/verify-otp`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ phone, otp: otp.trim(), name }),
@@ -119,7 +121,7 @@ export default function LoginPage() {
     setLoading(true);
 
     try {
-      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || "https://agro-fe-production.up.railway.app"}/api/customers/login`, {
+      const res = await fetch(`${API_BASE}/api/customers/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email: adminEmail, password: adminPassword }),

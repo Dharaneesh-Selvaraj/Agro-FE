@@ -7,7 +7,7 @@ import seedProducts from "@/data/seed.json";
 const AppContext = createContext();
 
 const THEME_STORAGE_KEY = "agro_theme";
-const API_URL = `${process.env.NEXT_PUBLIC_API_URL || "https://agro-fe-production.up.railway.app"}/api`;
+const API_URL = process.env.NEXT_PUBLIC_API_URL ? `${process.env.NEXT_PUBLIC_API_URL}/api` : "/api";
 
 export const AppProvider = ({ children }) => {
   const [user, setUser] = useState(null);

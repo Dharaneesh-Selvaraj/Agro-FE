@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { useAppContext } from "@/context/AppContext";
 import Link from "next/link";
 
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || "";
+
 export default function WhatsAppPromoPage() {
   const { user } = useAppContext();
   const router = useRouter();
@@ -28,7 +30,7 @@ export default function WhatsAppPromoPage() {
 
   const fetchStatus = async () => {
     try {
-      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || "https://agro-fe-production.up.railway.app"}/api/whatsapp/status`);
+      const res = await fetch(`${API_BASE}/api/whatsapp/status`);
       if (res.ok) {
         const data = await res.json();
         setWaStatus(data.status);
@@ -48,7 +50,7 @@ export default function WhatsAppPromoPage() {
   const handleRestartWhatsApp = async () => {
     setIsRestartingWa(true);
     try {
-      await fetch(`${process.env.NEXT_PUBLIC_API_URL || "https://agro-fe-production.up.railway.app"}/api/whatsapp/restart`, {
+      await fetch(`${API_BASE}/api/whatsapp/restart`, {
         method: "POST"
       });
       setWaStatus("INITIALIZING");
@@ -101,7 +103,7 @@ export default function WhatsAppPromoPage() {
       }
 
       // 2. Send the message payload to the backend
-      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || "https://agro-fe-production.up.railway.app"}/api/customers/notify`, {
+      const res = await fetch(`${API_BASE}/api/customers/notify`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ 

@@ -7,7 +7,7 @@ import FertilizerCard from "@/components/FertilizerCard";
 import Link from "next/link";
 import * as XLSX from "xlsx";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "https://agro-fe-production.up.railway.app";
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || "";
 
 export default function AdminProductsPage() {
   const { user, fertilizers, deleteFertilizer, fetchProducts, truncateFertilizers, seedFertilizers } = useAppContext();
