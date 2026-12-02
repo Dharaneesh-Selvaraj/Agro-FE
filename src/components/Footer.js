@@ -55,11 +55,15 @@ export default function Footer() {
                 href="https://peachcore.in/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/70 dark:bg-green-900/30 hover:bg-white dark:hover:bg-green-900/60 border border-green-200 dark:border-green-800 shadow-sm hover:shadow-md hover:border-emerald-400 transition-all duration-200"
+                className="group inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-white/70 dark:bg-green-900/30 hover:bg-white dark:hover:bg-green-900/60 border border-green-200 dark:border-green-800 shadow-sm hover:shadow-md hover:border-emerald-400 transition-all duration-200"
                 title="Visit Peachcore"
               >
-                <div className="w-5 h-5 rounded-md bg-gradient-to-tr from-orange-400 to-rose-400 flex items-center justify-center text-white text-[10px] font-black shadow-inner">
-                  P
+                <div className="w-7 h-7 rounded-lg bg-white border border-gray-100 dark:border-green-800/40 flex items-center justify-center overflow-hidden shadow-inner shrink-0 p-0.5">
+                  <img
+                    src="/peachcore-logo.png"
+                    alt="Peachcore Logo"
+                    className="w-full h-full object-contain group-hover:scale-110 transition-transform"
+                  />
                 </div>
                 <div className="text-left">
                   <div className="text-xs font-black text-gray-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors leading-tight">
@@ -85,11 +89,15 @@ export default function Footer() {
                 href="https://veloranexa.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/70 dark:bg-green-900/30 hover:bg-white dark:hover:bg-green-900/60 border border-green-200 dark:border-green-800 shadow-sm hover:shadow-md hover:border-emerald-400 transition-all duration-200"
+                className="group inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-white/70 dark:bg-green-900/30 hover:bg-white dark:hover:bg-green-900/60 border border-green-200 dark:border-green-800 shadow-sm hover:shadow-md hover:border-emerald-400 transition-all duration-200"
                 title="Visit Velora Nexa"
               >
-                <div className="w-5 h-5 rounded-md bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center text-white text-[10px] font-black shadow-inner">
-                  V
+                <div className="w-7 h-7 rounded-lg bg-white border border-gray-100 dark:border-green-800/40 flex items-center justify-center overflow-hidden shadow-inner shrink-0 p-0.5">
+                  <img
+                    src="/veloranexa-logo.png"
+                    alt="Velora Nexa Logo"
+                    className="w-full h-full object-contain group-hover:scale-110 transition-transform"
+                  />
                 </div>
                 <div className="text-left">
                   <div className="text-xs font-black text-gray-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors leading-tight">
