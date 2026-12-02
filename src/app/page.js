@@ -97,6 +97,85 @@ export default function Home() {
           </p>
         </div>
       </section>
+
+      {/* Content Section: Visit & Contact Us */}
+      <section className="max-w-7xl mx-auto px-6 py-16 w-full">
+        <div className="text-center mb-12">
+          <span className="text-green-600 dark:text-green-400 font-bold tracking-widest uppercase text-sm mb-3 block">
+            Get In Touch
+          </span>
+          <h2 className="text-4xl lg:text-5xl font-extrabold text-green-950 dark:text-green-50 mb-4 tracking-tight">
+            Visit Our Store
+          </h2>
+          <p className="text-lg text-green-800 dark:text-green-300 font-medium max-w-2xl mx-auto">
+            Reach out for expert coconut nutrition guidance, product orders, or visit us directly in Senjerimalai.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {/* Address Card */}
+          <div className="glass-modern p-8 rounded-3xl flex flex-col items-center text-center hover:-translate-y-1.5 transition-transform duration-300">
+            <div className="w-14 h-14 bg-green-500/15 dark:bg-green-500/20 border border-green-500/30 rounded-2xl flex items-center justify-center text-3xl mb-5">
+              📍
+            </div>
+            <h3 className="text-xl font-bold text-green-950 dark:text-green-50 mb-2">Store Address</h3>
+            <p className="text-green-800 dark:text-green-300 font-medium leading-relaxed">
+              Senjerimalai, Coimbatore - 641669,
+              <br />
+              Tamil Nadu
+            </p>
+          </div>
+
+          {/* Phone Card */}
+          <div className="glass-modern p-8 rounded-3xl flex flex-col items-center text-center hover:-translate-y-1.5 transition-transform duration-300">
+            <div className="w-14 h-14 bg-green-500/15 dark:bg-green-500/20 border border-green-500/30 rounded-2xl flex items-center justify-center text-3xl mb-5">
+              📞
+            </div>
+            <h3 className="text-xl font-bold text-green-950 dark:text-green-50 mb-2">Phone Number</h3>
+            <a
+              href="tel:+919600711292"
+              className="text-xl font-extrabold text-emerald-700 dark:text-emerald-400 hover:underline mb-4"
+            >
+              +91 96007 11292
+            </a>
+            <div className="flex flex-wrap justify-center gap-2 mt-auto">
+              <a
+                href="tel:+919600711292"
+                className="px-4 py-2 rounded-full bg-green-600 hover:bg-green-500 text-white font-bold text-xs shadow transition-colors"
+              >
+                Call Now
+              </a>
+              <a
+                href="https://wa.me/919600711292"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-4 py-2 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-white font-bold text-xs shadow transition-colors"
+              >
+                WhatsApp
+              </a>
+            </div>
+          </div>
+
+          {/* Location Card */}
+          <div className="glass-modern p-8 rounded-3xl flex flex-col items-center text-center hover:-translate-y-1.5 transition-transform duration-300">
+            <div className="w-14 h-14 bg-green-500/15 dark:bg-green-500/20 border border-green-500/30 rounded-2xl flex items-center justify-center text-3xl mb-5">
+              🗺️
+            </div>
+            <h3 className="text-xl font-bold text-green-950 dark:text-green-50 mb-2">Store Location</h3>
+            <p className="text-green-800 dark:text-green-300 font-medium mb-5">
+              View exact directions on Google Maps to reach our shop easily.
+            </p>
+            <a
+              href="https://maps.app.goo.gl/4aXEt7QbEMNGWaXw7?g_st=iw"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-auto inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-green-500 hover:bg-green-400 text-green-950 font-extrabold text-sm shadow-md transition-all transform hover:scale-105"
+            >
+              Open in Google Maps ↗
+            </a>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

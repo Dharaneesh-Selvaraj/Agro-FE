@@ -24,6 +24,30 @@ export default function Footer() {
             <p className="text-sm text-green-800/80 dark:text-green-300/80 max-w-sm font-medium leading-relaxed">
               Empowering farmers with premium agricultural nutrients, specialized coconut care, and modern farm-supply management.
             </p>
+
+            {/* Address, Phone & Map Link */}
+            <div className="pt-2 flex flex-col items-center md:items-start gap-2 text-xs text-green-900/90 dark:text-green-200/90 font-medium">
+              <div className="flex items-start gap-2 max-w-sm">
+                <span className="shrink-0">📍</span>
+                <span>Senjerimalai, Coimbatore - 641669, Tamil Nadu</span>
+              </div>
+              <div className="flex flex-wrap items-center justify-center md:justify-start gap-4">
+                <a
+                  href="tel:+919600711292"
+                  className="inline-flex items-center gap-1.5 font-bold hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+                >
+                  <span>📞</span> +91 96007 11292
+                </a>
+                <a
+                  href="https://maps.app.goo.gl/4aXEt7QbEMNGWaXw7?g_st=iw"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-bold text-emerald-700 dark:text-emerald-400 hover:underline transition-colors"
+                >
+                  <span>🗺️</span> Google Maps ↗
+                </a>
+              </div>
+            </div>
           </div>
 
           {/* Quick Navigation Links */}
