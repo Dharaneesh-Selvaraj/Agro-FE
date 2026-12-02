@@ -159,52 +159,60 @@ export default function EffectsStory() {
   }, []);
 
   return (
-    <section className="w-full bg-[#d3cec4] dark:bg-[#0a0f0a] border-y border-green-900 py-16 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 mb-12 text-center">
-        <h2 className="text-4xl md:text-5xl font-extrabold text-green-950 dark:text-white tracking-tight mb-4">The Lifecycle Journey</h2>
-        <p className="text-lg text-green-800 dark:text-green-300 font-medium">Explore the stages of coconut palm care.</p>
+    <section className="w-full bg-[#d3cec4] dark:bg-[#0a0f0a] border-y border-green-900 py-12 sm:py-16 relative overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 mb-8 sm:mb-12 text-center">
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-green-950 dark:text-white tracking-tight mb-3 sm:mb-4">The Lifecycle Journey</h2>
+        <p className="text-base sm:text-lg text-green-800 dark:text-green-300 font-medium">Explore the stages of coconut palm care.</p>
       </div>
       
       {/* Premium Carousel UI */}
-      <div className="relative max-w-6xl mx-auto px-4 md:px-12 flex items-center justify-center">
+      <div className="relative max-w-6xl mx-auto px-3 sm:px-6 lg:px-12 flex items-center justify-center">
         
         {/* Navigation Buttons */}
-        <button onClick={prevSlide} className="absolute left-2 md:left-4 z-20 w-12 h-12 flex items-center justify-center rounded-full bg-white/20 dark:bg-black/40 backdrop-blur-md border border-white/30 text-green-950 dark:text-white hover:bg-white/40 transition-all hover:scale-110 shadow-lg">
-          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" /></svg>
+        <button
+          onClick={prevSlide}
+          aria-label="Previous slide"
+          className="absolute left-5 sm:left-8 lg:left-4 top-28 sm:top-36 md:top-1/2 md:-translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center rounded-full bg-white/70 dark:bg-black/60 backdrop-blur-md border border-white/40 text-green-950 dark:text-white hover:bg-white/90 dark:hover:bg-black/80 transition-all hover:scale-110 shadow-lg"
+        >
+          <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" /></svg>
         </button>
 
-        <button onClick={nextSlide} className="absolute right-2 md:right-4 z-20 w-12 h-12 flex items-center justify-center rounded-full bg-white/20 dark:bg-black/40 backdrop-blur-md border border-white/30 text-green-950 dark:text-white hover:bg-white/40 transition-all hover:scale-110 shadow-lg">
-          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" /></svg>
+        <button
+          onClick={nextSlide}
+          aria-label="Next slide"
+          className="absolute right-5 sm:right-8 lg:right-4 top-28 sm:top-36 md:top-1/2 md:-translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center rounded-full bg-white/70 dark:bg-black/60 backdrop-blur-md border border-white/40 text-green-950 dark:text-white hover:bg-white/90 dark:hover:bg-black/80 transition-all hover:scale-110 shadow-lg"
+        >
+          <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" /></svg>
         </button>
 
         {/* Carousel Window */}
-        <div className="overflow-hidden w-full rounded-[2rem] shadow-2xl glass-modern">
+        <div className="overflow-hidden w-full rounded-3xl sm:rounded-[2rem] shadow-2xl glass-modern">
           <div 
             className="flex transition-transform duration-700 ease-in-out will-change-transform"
             style={{ transform: `translateX(-${currentIndex * 100}%)` }}
           >
             {storyData.map((data, idx) => (
-              <div key={`slide-${idx}`} className="w-full flex-shrink-0 flex flex-col md:flex-row h-[70vh] md:h-[60vh]">
+              <div key={`slide-${idx}`} className="w-full flex-shrink-0 flex flex-col md:flex-row min-h-[460px] md:min-h-[420px] lg:min-h-[480px]">
                 
                 {/* Image Side */}
-                <div className="w-full md:w-1/2 h-1/2 md:h-full relative overflow-hidden bg-black/10 flex items-center justify-center p-4">
+                <div className="w-full md:w-1/2 h-60 sm:h-72 md:h-auto relative overflow-hidden bg-black/10 flex items-center justify-center p-4">
                   <img 
                     src={data.src} 
                     alt={data.title} 
-                    className="w-full h-full object-contain" 
+                    className="w-full h-full object-contain max-h-64 md:max-h-[420px]" 
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent md:bg-gradient-to-r md:from-transparent md:to-black/40 pointer-events-none"></div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent md:bg-gradient-to-r md:from-transparent md:to-black/30 pointer-events-none"></div>
                 </div>
 
                 {/* Text Side */}
-                <div className="w-full md:w-1/2 h-1/2 md:h-full p-8 md:p-12 lg:p-16 flex flex-col justify-center bg-white/40 dark:bg-black/40">
-                  <span className="text-green-700 dark:text-green-400 font-black tracking-widest uppercase text-xs md:text-sm mb-4 block drop-shadow-sm">
+                <div className="w-full md:w-1/2 flex-1 p-6 sm:p-8 md:p-10 lg:p-14 flex flex-col justify-center bg-white/40 dark:bg-black/40">
+                  <span className="text-green-700 dark:text-green-400 font-black tracking-widest uppercase text-xs sm:text-sm mb-2 sm:mb-4 block drop-shadow-sm">
                     {data.category}
                   </span>
-                  <h2 className="text-3xl md:text-4xl lg:text-5xl font-black text-green-950 dark:text-white mb-6 tracking-tight drop-shadow-md">
+                  <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-black text-green-950 dark:text-white mb-3 sm:mb-5 tracking-tight drop-shadow-md">
                     {data.title}
                   </h2>
-                  <p className="text-base md:text-lg lg:text-xl text-green-900 dark:text-green-50/90 font-medium leading-relaxed">
+                  <p className="text-sm sm:text-base lg:text-lg xl:text-xl text-green-900 dark:text-green-50/90 font-medium leading-relaxed">
                     {data.description}
                   </p>
                 </div>
@@ -216,12 +224,12 @@ export default function EffectsStory() {
       </div>
 
       {/* Dot Indicators */}
-      <div className="flex justify-center gap-2 mt-8 flex-wrap max-w-xl mx-auto px-4">
+      <div className="flex justify-center gap-1.5 sm:gap-2 mt-6 sm:mt-8 flex-wrap max-w-xl mx-auto px-4">
         {storyData.map((_, idx) => (
           <button 
             key={`dot-${idx}`}
             onClick={() => setCurrentIndex(idx)}
-            className={`transition-all duration-300 rounded-full ${currentIndex === idx ? 'w-8 h-2.5 bg-green-600 dark:bg-green-400' : 'w-2.5 h-2.5 bg-green-900/30 dark:bg-green-100/30 hover:bg-green-500'}`}
+            className={`transition-all duration-300 rounded-full ${currentIndex === idx ? 'w-6 sm:w-8 h-2 sm:h-2.5 bg-green-600 dark:bg-green-400' : 'w-2 sm:w-2.5 h-2 sm:h-2.5 bg-green-900/30 dark:bg-green-100/30 hover:bg-green-500'}`}
             aria-label={`Go to slide ${idx + 1}`}
           />
         ))}

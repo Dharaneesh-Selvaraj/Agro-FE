@@ -443,37 +443,37 @@ export default function AdminProductsPage() {
   if (!user || user.role !== "admin") return null;
 
   return (
-    <div className="container mx-auto px-6 py-10 min-h-screen max-w-7xl">
+    <div className="container mx-auto px-4 sm:px-6 py-6 sm:py-10 min-h-screen max-w-7xl">
       {/* Top Navigation */}
-      <div className="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
-        <div className="flex items-center gap-4">
+      <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-6 sm:mb-8 gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 w-full lg:w-auto">
           <Link
             href="/admin"
-            className="text-green-700 hover:text-green-900 font-bold bg-green-50 hover:bg-green-100 p-3 rounded-full transition-colors"
+            className="self-start text-green-700 hover:text-green-900 font-bold bg-green-50 hover:bg-green-100 px-4 py-2 sm:p-3 rounded-full transition-colors text-xs sm:text-sm whitespace-nowrap"
           >
             ← Back to Dashboard
           </Link>
           <div>
-            <h1 className="text-4xl font-extrabold text-green-950 dark:text-white tracking-tight">
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-green-950 dark:text-white tracking-tight">
               Manage Products
             </h1>
-            <p className="text-sm font-medium text-green-800 dark:text-green-300">
+            <p className="text-xs sm:text-sm font-medium text-green-800 dark:text-green-300">
               Manage inventory, bulk upload Excel catalogs with image links, and update pricing.
             </p>
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-2.5 sm:gap-3 w-full lg:w-auto">
           <Link
             href="/admin/customers"
-            className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 px-6 rounded-full shadow-lg transition-all flex items-center gap-2"
+            className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 sm:py-3 px-4 sm:px-6 rounded-full shadow-lg transition-all flex items-center gap-2 text-xs sm:text-sm"
           >
             <span>👥 Customers</span>
           </Link>
           <Link
             href="/admin/whatsapp"
             style={{ backgroundColor: "#25D366" }}
-            className="hover:opacity-90 text-white font-extrabold py-3 px-6 rounded-full shadow-lg transition-all flex items-center gap-2"
+            className="hover:opacity-90 text-white font-extrabold py-2.5 sm:py-3 px-4 sm:px-6 rounded-full shadow-lg transition-all flex items-center gap-2 text-xs sm:text-sm"
           >
             <span>📱 WhatsApp Promo</span>
           </Link>
@@ -481,7 +481,7 @@ export default function AdminProductsPage() {
       </div>
 
       {/* KPI Cards & Primary Actions */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6 mb-6 sm:mb-8">
         <div className="glass-modern p-6 rounded-3xl border border-white/40 shadow-xl flex items-center gap-4">
           <div className="w-14 h-14 bg-green-500/20 text-green-600 rounded-2xl flex items-center justify-center text-3xl">
             📦
@@ -539,10 +539,10 @@ export default function AdminProductsPage() {
       </div>
 
       {/* Main Catalog View Container */}
-      <div className="glass-modern p-8 rounded-[2.5rem] shadow-2xl border border-white/40">
-        <div className="flex flex-col md:flex-row justify-between items-center mb-6 gap-4">
+      <div className="glass-modern p-4 sm:p-6 lg:p-8 rounded-3xl lg:rounded-[2.5rem] shadow-2xl border border-white/40">
+        <div className="flex flex-col lg:flex-row justify-between items-stretch lg:items-center mb-6 gap-4">
           {/* Search bar */}
-          <div className="relative w-full md:w-96">
+          <div className="relative w-full lg:w-96">
             <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">🔍</span>
             <input
               type="text"
@@ -554,7 +554,7 @@ export default function AdminProductsPage() {
           </div>
 
           {/* Action buttons (Export & View Toggle) */}
-          <div className="flex items-center gap-3 w-full md:w-auto justify-end">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3 w-full lg:w-auto justify-start lg:justify-end">
             <div className="flex bg-gray-100 dark:bg-neutral-800 p-1 rounded-2xl">
               <button
                 type="button"

@@ -6,18 +6,18 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative mt-20 z-10 border-t border-green-200/50 dark:border-green-800/40 bg-gradient-to-b from-transparent via-green-100/60 to-green-200/80 dark:via-green-950/70 dark:to-neutral-950/90 backdrop-blur-xl transition-colors duration-500">
-      <div className="max-w-7xl mx-auto px-6 py-14">
+    <footer className="relative mt-12 sm:mt-20 z-10 border-t border-green-200/50 dark:border-green-800/40 bg-gradient-to-b from-transparent via-green-100/60 to-green-200/80 dark:via-green-950/70 dark:to-neutral-950/90 backdrop-blur-xl transition-colors duration-500">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
         {/* Top Grid: Brand, Navigation, and Powered-by */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-center justify-between">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 items-center justify-between">
           
           {/* Brand Info */}
-          <div className="md:col-span-5 flex flex-col items-center md:items-start text-center md:text-left space-y-3">
+          <div className="lg:col-span-5 flex flex-col items-center md:items-start text-center md:text-left space-y-3">
             <Link href="/" className="flex items-center space-x-3 group">
-              <div className="w-10 h-10 overflow-hidden rounded-full border-2 border-green-500 shadow-[0_0_15px_rgba(34,197,94,0.4)] group-hover:scale-110 transition-transform bg-white">
+              <div className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 overflow-hidden rounded-full border-2 border-green-500 shadow-[0_0_15px_rgba(34,197,94,0.4)] group-hover:scale-110 transition-transform bg-white">
                 <img src="/logo.jpg" alt="Sri Venkateswara Traders Logo" className="w-full h-full object-cover mix-blend-multiply" />
               </div>
-              <span className="text-xl font-extrabold text-green-950 dark:text-green-50 tracking-tighter">
+              <span className="text-lg sm:text-xl font-extrabold text-green-950 dark:text-green-50 tracking-tighter">
                 SRI VENKATESWARA <span className="text-green-500">TRADERS</span>
               </span>
             </Link>
@@ -51,7 +51,7 @@ export default function Footer() {
           </div>
 
           {/* Quick Navigation Links */}
-          <div className="md:col-span-3 flex flex-wrap justify-center md:justify-start gap-x-6 gap-y-2 text-sm font-bold text-green-900/90 dark:text-green-200">
+          <div className="lg:col-span-3 flex flex-wrap justify-center md:justify-end lg:justify-start gap-x-6 gap-y-2 text-sm font-bold text-green-900/90 dark:text-green-200">
             <Link href="/" className="hover:text-green-600 dark:hover:text-green-400 transition-colors">
               Home
             </Link>
@@ -67,13 +67,13 @@ export default function Footer() {
           </div>
 
           {/* Powered By Section */}
-          <div className="md:col-span-4 flex flex-col items-center md:items-end text-center md:text-right">
+          <div className="md:col-span-2 lg:col-span-4 flex flex-col items-center lg:items-end text-center lg:text-right">
             <span className="text-xs uppercase tracking-widest font-extrabold text-green-800 dark:text-green-400 mb-2.5 flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping inline-block"></span>
               Powered By
             </span>
 
-            <div className="flex flex-wrap items-center justify-center md:justify-end gap-2.5">
+            <div className="flex flex-wrap items-center justify-center lg:justify-end gap-2.5">
               {/* Peachcore Link */}
               <a
                 href="https://peachcore.in/"

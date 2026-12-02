@@ -107,37 +107,37 @@ function AdminForm() {
   };
 
   return (
-    <div className="container mx-auto px-6 py-10 min-h-screen max-w-4xl">
-      <div className="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
-        <h1 className="text-4xl font-extrabold text-green-950 dark:text-white tracking-tight">Admin Dashboard</h1>
-        <div className="flex flex-wrap gap-4">
+    <div className="container mx-auto px-4 sm:px-6 py-6 sm:py-10 min-h-screen max-w-4xl">
+      <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-6 sm:mb-8 gap-4">
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-green-950 dark:text-white tracking-tight">Admin Dashboard</h1>
+        <div className="flex flex-wrap gap-2.5 sm:gap-3 w-full lg:w-auto">
           <Link 
             href="/admin/customers"
-            className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 px-6 rounded-full shadow-lg transition-all flex items-center gap-2"
+            className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 sm:py-3 px-4 sm:px-6 rounded-full shadow-lg transition-all flex items-center gap-2 text-xs sm:text-sm"
           >
             <span>👥 Customers & Bulk Upload</span>
           </Link>
           <Link 
             href="/admin/products"
-            className="bg-green-600 hover:bg-green-500 text-white font-bold py-3 px-6 rounded-full shadow-lg transition-all flex items-center gap-2"
+            className="bg-green-600 hover:bg-green-500 text-white font-bold py-2.5 sm:py-3 px-4 sm:px-6 rounded-full shadow-lg transition-all flex items-center gap-2 text-xs sm:text-sm"
           >
             <span>📦 Products & Bulk Upload</span>
           </Link>
           <Link 
             href="/admin/whatsapp"
             style={{ backgroundColor: '#25D366' }}
-            className="hover:opacity-90 text-white font-bold py-3 px-6 rounded-full shadow-lg transition-all flex items-center gap-2"
+            className="hover:opacity-90 text-white font-bold py-2.5 sm:py-3 px-4 sm:px-6 rounded-full shadow-lg transition-all flex items-center gap-2 text-xs sm:text-sm"
           >
             <span>📱 WhatsApp Campaigns</span>
           </Link>
         </div>
       </div>
 
-      <div className="glass-modern p-10 rounded-[2.5rem] relative w-full shadow-2xl border-4 border-green-50 dark:border-green-900/30">
-        <h2 className="text-3xl font-extrabold text-green-950 dark:text-white mb-2 tracking-tight">
+      <div className="glass-modern p-5 sm:p-8 lg:p-10 rounded-3xl sm:rounded-[2.5rem] relative w-full shadow-2xl border-2 sm:border-4 border-green-50 dark:border-green-900/30">
+        <h2 className="text-2xl sm:text-3xl font-extrabold text-green-950 dark:text-white mb-2 tracking-tight">
           {editId ? "Edit Product" : "Add New Product"}
         </h2>
-        <p className="text-green-700 dark:text-green-300 mb-8 font-medium text-sm border-b border-green-200/50 pb-4">
+        <p className="text-green-700 dark:text-green-300 mb-6 sm:mb-8 font-medium text-xs sm:text-sm border-b border-green-200/50 pb-4">
           {editId ? "Update existing fertilizer details." : "Fill out the form below to add a new product to the inventory."}
         </p>
         

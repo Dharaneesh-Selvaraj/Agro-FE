@@ -15,6 +15,7 @@ export default function ProductsPage() {
   
   // UI State
   const [expandedCategory, setExpandedCategory] = useState(null);
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   // Get unique main categories from inventory (excluding 'All')
   const mainCategories = useMemo(() => {
@@ -75,34 +76,58 @@ export default function ProductsPage() {
   }, [fertilizers, activeCategory, activeSubCategory, searchQuery]);
 
   return (
-    <div className="min-h-[85vh] flex flex-col w-full px-4 lg:px-12 py-12 relative z-0">
+    <div className="min-h-[85vh] flex flex-col w-full px-4 sm:px-6 lg:px-12 py-6 sm:py-10 lg:py-12 relative z-0">
       
       {/* Header */}
-      <div className="flex flex-col md:flex-row justify-between items-end mb-8 border-b border-green-200 dark:border-green-800 pb-6">
-        <div className="w-full md:w-auto">
-          <h1 className="text-5xl font-extrabold text-green-950 dark:text-green-50 mb-4 tracking-tight">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-6 sm:mb-8 border-b border-green-200 dark:border-green-800 pb-5 sm:pb-6 gap-3">
+        <div className="w-full sm:w-auto">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-green-950 dark:text-green-50 mb-2 sm:mb-4 tracking-tight">
             Products Catalog
           </h1>
-          <p className="text-lg text-green-800 dark:text-green-300 font-medium max-w-2xl">
+          <p className="text-sm sm:text-base lg:text-lg text-green-800 dark:text-green-300 font-medium max-w-2xl">
             Explore our comprehensive inventory of premium agricultural products.
           </p>
         </div>
         <Link 
           href="/"
-          className="text-green-600 hover:text-green-500 font-bold underline underline-offset-4 mb-2 mt-4 md:mt-0 whitespace-nowrap"
+          className="text-green-600 hover:text-green-500 font-bold underline underline-offset-4 whitespace-nowrap text-sm sm:text-base"
         >
           &larr; Back to Home
         </Link>
       </div>
 
+      {/* Mobile & Tablet Portrait Quick Search + Filter Toggle (< lg) */}
+      <div className="flex lg:hidden items-center gap-3 mb-5">
+        <div className="relative flex-1">
+          <input 
+            type="text" 
+            placeholder="Search products..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-green-300 dark:border-green-700 bg-white/60 dark:bg-green-950/40 text-green-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-green-500 text-sm"
+          />
+          <svg className="absolute left-3.5 top-3 h-4 w-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+        </div>
+        <button
+          type="button"
+          onClick={() => setMobileFiltersOpen((prev) => !prev)}
+          className="px-4 py-2.5 rounded-xl glass-modern font-bold text-sm text-green-900 dark:text-green-100 border border-green-300 dark:border-green-700 flex items-center gap-2 shrink-0"
+        >
+          <span>🎛️ Categories</span>
+          {activeCategory !== "All" && (
+            <span className="w-2 h-2 rounded-full bg-green-500"></span>
+          )}
+        </button>
+      </div>
+
       {/* Main Layout: Sidebar + Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 lg:gap-12 relative">
+      <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 lg:gap-10 xl:gap-12 relative">
         
-        {/* Sidebar Filters */}
-        <aside className="lg:col-span-1 flex flex-col gap-8 lg:sticky lg:top-32 lg:max-h-[calc(100vh-10rem)] overflow-y-auto scrollbar-thin scrollbar-thumb-green-200 dark:scrollbar-thumb-green-800 scrollbar-track-transparent glass-modern p-6 rounded-3xl w-full">
+        {/* Sidebar Filters (Toggleable on < lg, Sticky always-open on >= lg) */}
+        <aside className={`${mobileFiltersOpen ? 'flex' : 'hidden'} lg:flex lg:col-span-1 flex-col gap-6 lg:gap-8 lg:sticky lg:top-28 lg:max-h-[calc(100vh-8.5rem)] overflow-y-auto scrollbar-thin scrollbar-thumb-green-200 dark:scrollbar-thumb-green-800 scrollbar-track-transparent glass-modern p-5 sm:p-6 rounded-3xl w-full`}>
           
           <div className="flex justify-between items-center">
-            <h2 className="text-xl font-bold text-green-900 dark:text-green-100">Filters</h2>
+            <h2 className="text-lg sm:text-xl font-bold text-green-900 dark:text-green-100">Filters</h2>
             <button 
               onClick={handleClearFilters}
               className="text-xs font-bold text-green-600 hover:text-green-800 dark:text-green-400 dark:hover:text-green-300 underline"
@@ -111,8 +136,8 @@ export default function ProductsPage() {
             </button>
           </div>
 
-          {/* Search Bar */}
-          <div className="relative w-full">
+          {/* Search Bar (visible on desktop/tablet landscape sidebar) */}
+          <div className="relative w-full hidden lg:block">
             <input 
               type="text" 
               placeholder="Search products..."
@@ -208,7 +233,7 @@ export default function ProductsPage() {
             )}
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-6 w-full">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-5 lg:gap-6 w-full">
             {filteredProducts.map((fert) => (
               <FertilizerCard 
                 key={fert.id} 

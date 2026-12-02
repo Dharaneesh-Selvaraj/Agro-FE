@@ -169,27 +169,27 @@ export default function WhatsAppPromoPage() {
   };
 
   return (
-    <div className="container mx-auto px-6 py-10 min-h-screen">
+    <div className="container mx-auto px-4 sm:px-6 py-6 sm:py-10 min-h-screen">
       
-      <div className="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
-        <div className="flex items-center gap-4">
-          <Link href="/admin" className="text-blue-600 hover:text-blue-800 font-bold bg-blue-50 hover:bg-blue-100 p-3 rounded-full transition-colors">
+      <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-6 sm:mb-8 gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 w-full lg:w-auto">
+          <Link href="/admin" className="self-start text-blue-600 hover:text-blue-800 font-bold bg-blue-50 hover:bg-blue-100 px-4 py-2 sm:p-3 rounded-full transition-colors text-xs sm:text-sm whitespace-nowrap">
             ← Back
           </Link>
-          <h1 className="text-4xl font-extrabold text-blue-950 dark:text-blue-100 tracking-tight">WhatsApp Promo Studio</h1>
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-blue-950 dark:text-blue-100 tracking-tight">WhatsApp Promo Studio</h1>
         </div>
         <Link 
           href="/admin/customers"
-          className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 px-5 rounded-full shadow-md transition-all flex items-center gap-2 text-sm"
+          className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 px-5 rounded-full shadow-md transition-all flex items-center gap-2 text-xs sm:text-sm"
         >
           <span>👥 Manage & Bulk Upload Customers</span>
         </Link>
       </div>
 
-      <div className="flex flex-col lg:flex-row gap-12 justify-center items-start">
+      <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 justify-center items-start">
         
         {/* Form Container */}
-        <div className="w-full lg:w-1/2 glass-modern p-10 rounded-[2.5rem] shadow-2xl relative">
+        <div className="w-full lg:w-7/12 glass-modern p-5 sm:p-8 lg:p-10 rounded-3xl lg:rounded-[2.5rem] shadow-2xl relative">
           
           {/* WhatsApp Connection Status Panel */}
           <div className="mb-8 p-6 rounded-2xl bg-white/50 dark:bg-black/30 border border-blue-200 dark:border-blue-800 shadow-inner">
@@ -399,11 +399,11 @@ export default function WhatsAppPromoPage() {
         </div>
 
         {/* Live Preview Pane */}
-        <div className="w-full lg:w-1/3 mt-10 lg:mt-0">
-          <div className="sticky top-10">
+        <div className="w-full lg:w-5/12 max-w-sm mx-auto lg:max-w-none mt-4 lg:mt-0">
+          <div className="lg:sticky lg:top-28">
             <h3 className="text-lg font-bold text-gray-500 mb-4 ml-2">Phone Preview</h3>
             
-            <div className="bg-[#EFEAE2] border-8 border-gray-800 rounded-[2.5rem] p-4 shadow-2xl h-[600px] flex flex-col relative overflow-hidden">
+            <div className="bg-[#EFEAE2] border-8 border-gray-800 rounded-[2.5rem] p-4 shadow-2xl h-[500px] sm:h-[580px] flex flex-col relative overflow-hidden">
               <div className="bg-[#075E54] -mx-4 -mt-4 p-4 text-white font-bold flex items-center gap-3 rounded-t-[2rem]">
                 <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">🏢</div>
                 <div>Your Store</div>

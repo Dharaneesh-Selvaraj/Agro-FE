@@ -28,11 +28,13 @@
   --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.6);
 }
 
+html,
 body {
   background-color: var(--background);
   color: var(--foreground);
   transition: background-color 0.5s ease, color 0.5s ease;
   overflow-x: hidden;
+  max-width: 100%;
 }
 
 /* Advanced Glassmorphism */
