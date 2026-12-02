@@ -30,6 +30,11 @@ export default function Splash() {
       <p className="mt-3 sm:mt-4 text-green-700 dark:text-green-300 font-medium tracking-widest uppercase text-xs sm:text-sm animate-in slide-in-from-bottom-4 duration-1000 delay-300 fill-mode-both">
         The Core of Coconut
       </p>
+
+      <div className="mt-5 sm:mt-6 inline-flex items-center gap-2 px-4 sm:px-5 py-2 rounded-full bg-amber-500/15 dark:bg-amber-400/15 border border-amber-500/40 text-amber-800 dark:text-amber-300 font-extrabold text-xs sm:text-sm tracking-wide shadow-md animate-in slide-in-from-bottom-4 duration-1000 delay-500 fill-mode-both">
+        <span>🏆</span>
+        <span>Stepping into Our 43rd Year</span>
+      </div>
     </div>
   );
 }

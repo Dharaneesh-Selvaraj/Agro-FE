@@ -30,9 +30,16 @@ export default function Home() {
         <div className="relative z-20 px-4 sm:px-8 w-full max-w-7xl mx-auto flex flex-col items-center text-center justify-center gap-8 sm:gap-12 mt-6 sm:mt-12 lg:mt-16">
           
           <div className="flex-1 animate-in slide-in-from-bottom duration-1000 w-full">
-            <div suppressHydrationWarning className="inline-flex items-center justify-center gap-2 glass-modern px-4 sm:px-5 py-1.5 sm:py-2 rounded-full mb-6 sm:mb-8 text-white font-semibold text-xs sm:text-sm mx-auto shadow-lg backdrop-blur-md bg-black/20 border border-white/10 transition-colors duration-500 max-w-full">
-              <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse shrink-0"></span>
-              <span className="truncate">Open Today • {today}</span>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3 mb-6 sm:mb-8">
+              <div className="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-1.5 sm:py-2 rounded-full text-amber-200 font-extrabold text-xs sm:text-sm shadow-lg backdrop-blur-md bg-amber-500/20 border border-amber-400/40 tracking-wide">
+                <span>🏆</span>
+                <span>Stepping into Our 43rd Year</span>
+              </div>
+
+              <div suppressHydrationWarning className="inline-flex items-center justify-center gap-2 glass-modern px-4 sm:px-5 py-1.5 sm:py-2 rounded-full text-white font-semibold text-xs sm:text-sm shadow-lg backdrop-blur-md bg-black/20 border border-white/10 transition-colors duration-500 max-w-full">
+                <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse shrink-0"></span>
+                <span className="truncate">Open Today • {today}</span>
+              </div>
             </div>
             
             <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light text-white mb-4 sm:mb-6 tracking-wide drop-shadow-2xl transition-colors duration-500 leading-tight">
