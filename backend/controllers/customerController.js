@@ -200,7 +200,7 @@ exports.registerCustomer = async (req, res) => {
   }
 };
 
-// Admin Login (Preserves admin credentials admin@agro.com / admin123)
+// Admin Login
 exports.loginCustomer = async (req, res) => {
   const { email, password } = req.body;
 
@@ -208,8 +208,10 @@ exports.loginCustomer = async (req, res) => {
     return res.status(400).json({ error: 'Email and password are required.' });
   }
 
-  // Hardcoded Admin check
-  if (email.trim().toLowerCase() === 'admin@agro.com' && password === 'admin123') {
+  const adminPassword = process.env.ADMIN_PASSWORD || 'Ricchu\u20B9184';
+
+  // Admin credential check
+  if (email.trim().toLowerCase() === 'admin@agro.com' && password === adminPassword) {
     return res.status(200).json({
       message: 'Admin login successful',
       user: { role: 'admin', username: 'Admin', email }
