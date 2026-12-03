@@ -1,15 +1,21 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
+import { getProxiedImageUrl } from "@/utils/imageUrl";
 
 export default function FertilizerCard({ fertilizer, isAdmin, onDelete, onEdit }) {
+  const [imgFailed, setImgFailed] = useState(false);
+  const imageSrc = getProxiedImageUrl(fertilizer.image);
+
   return (
     <div className="glass-modern rounded-3xl overflow-hidden group hover:-translate-y-3 transition-all duration-500 flex flex-col h-full border border-green-200/50 dark:border-green-800/50 hover:shadow-[0_20px_40px_-15px_rgba(34,197,94,0.3)]">
       <div className="relative w-full h-56 bg-green-100 dark:bg-green-900 overflow-hidden">
-        {fertilizer.image ? (
+        {imageSrc && !imgFailed ? (
           <img
-            src={fertilizer.image}
+            src={imageSrc}
             alt={fertilizer.name}
+            loading="lazy"
+            onError={() => setImgFailed(true)}
             className="object-cover w-full h-full transform group-hover:scale-110 transition-transform duration-700 ease-in-out"
           />
         ) : (
@@ -21,13 +27,13 @@ export default function FertilizerCard({ fertilizer, isAdmin, onDelete, onEdit }
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
       </div>
       
-      <div className="p-6 flex flex-col flex-grow bg-transparent">
-        <div className="flex justify-between items-start mb-4">
-          <h3 className="text-2xl font-extrabold text-green-900 dark:text-green-50 tracking-tight flex-1 pr-4">
+      <div className="p-5 sm:p-6 flex flex-col flex-grow bg-transparent">
+        <div className="flex justify-between items-start mb-3 sm:mb-4">
+          <h3 className="text-xl sm:text-2xl font-extrabold text-green-900 dark:text-green-50 tracking-tight flex-1 pr-2 sm:pr-4">
             {fertilizer.name}
           </h3>
         </div>
-        <p className="text-green-800/80 dark:text-green-200/80 flex-grow mb-6 font-medium leading-relaxed">
+        <p className="text-sm sm:text-base text-green-800/80 dark:text-green-200/80 flex-grow mb-5 sm:mb-6 font-medium leading-relaxed">
           {fertilizer.description}
         </p>
         <div className="flex items-center justify-between mt-auto pt-4 border-t border-green-200 dark:border-green-800">

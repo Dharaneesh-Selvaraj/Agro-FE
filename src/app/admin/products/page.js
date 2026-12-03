@@ -6,6 +6,7 @@ import { useAppContext } from "@/context/AppContext";
 import FertilizerCard from "@/components/FertilizerCard";
 import Link from "next/link";
 import * as XLSX from "xlsx";
+import { getProxiedImageUrl } from "@/utils/imageUrl";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "";
 
@@ -696,11 +697,13 @@ export default function AdminProductsPage() {
                   >
                     <td className="py-3 px-6">
                       <img
-                        src={p.image || "https://placehold.co/80x80/e2e8f0/1e293b.png?text=Item"}
+                        src={getProxiedImageUrl(p.image) || "/logo.jpg"}
                         alt={p.name}
+                        loading="lazy"
                         className="w-12 h-12 object-cover rounded-xl border border-green-200 dark:border-green-800 shadow-sm"
                         onError={(e) => {
-                          e.target.src = "https://placehold.co/80x80/e2e8f0/1e293b.png?text=Item";
+                          e.target.onerror = null;
+                          e.target.src = "/logo.jpg";
                         }}
                       />
                     </td>
@@ -901,12 +904,13 @@ export default function AdminProductsPage() {
                           <td className="p-2.5 pl-4 text-gray-400 font-mono">{i + 1}</td>
                           <td className="p-2.5">
                             <img
-                              src={r.image}
+                              src={getProxiedImageUrl(r.image) || "/logo.jpg"}
                               alt={r.name}
+                              loading="lazy"
                               className="w-10 h-10 object-cover rounded-lg border border-gray-200 dark:border-neutral-700"
                               onError={(e) => {
-                                e.target.src =
-                                  "https://placehold.co/60x60/e2e8f0/1e293b.png?text=Photo";
+                                e.target.onerror = null;
+                                e.target.src = "/logo.jpg";
                               }}
                             />
                           </td>

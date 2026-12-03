@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useAppContext } from "@/context/AppContext";
 import Link from "next/link";
+import { getProxiedImageUrl } from "@/utils/imageUrl";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "";
 
@@ -415,7 +416,7 @@ export default function WhatsAppPromoPage() {
                   {(imageFile || imageUrlInput) && (
                     <div className="w-full h-40 bg-gray-200 rounded-lg mb-2 overflow-hidden flex items-center justify-center text-gray-500 font-medium">
                       {imageUrlInput ? (
-                        <img src={imageUrlInput} alt="Preview" className="w-full h-full object-cover" />
+                        <img src={getProxiedImageUrl(imageUrlInput)} alt="Preview" className="w-full h-full object-cover" />
                       ) : (
                         <span>🖼️ {imageFile?.name}</span>
                       )}
