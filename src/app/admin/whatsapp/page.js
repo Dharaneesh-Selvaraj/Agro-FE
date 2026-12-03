@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useAppContext } from "@/context/AppContext";
 import Link from "next/link";
 import { getProxiedImageUrl } from "@/utils/imageUrl";
+import { uploadImageFile } from "@/utils/uploadImage";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "";
 
@@ -109,19 +110,10 @@ export default function WhatsAppPromoPage() {
     try {
       // 1. Upload image to backend if provided, or use direct URL
       if (imageFile) {
-        const data = new FormData();
-        data.append('file', imageFile);
-
-        const res = await fetch('/api/upload', {
-          method: 'POST',
-          body: data,
-        });
-
-        const json = await res.json();
-        if (json.success) {
-          uploadedImageUrl = json.imageUrl;
-        } else {
-          alert('Failed to upload promotional image: ' + (json.error || 'Server error'));
+        try {
+          uploadedImageUrl = await uploadImageFile(imageFile);
+        } catch (uploadErr) {
+          alert('Failed to upload promotional image: ' + uploadErr.message);
           setIsSending(false);
           return;
         }

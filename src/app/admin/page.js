@@ -4,6 +4,7 @@ import { useState, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useAppContext } from "@/context/AppContext";
 import Link from "next/link";
+import { uploadImageFile } from "@/utils/uploadImage";
 
 const CATEGORIES = ["Organic", "Chemical", "Liquid", "Granular", "General"];
 
@@ -74,12 +75,7 @@ function AdminForm() {
 
     try {
       if (imageFile) {
-        const data = new FormData();
-        data.append('file', imageFile);
-        const res = await fetch('/api/upload', { method: 'POST', body: data });
-        const json = await res.json();
-        if (json.success) uploadedImageUrl = json.imageUrl;
-        else alert('Upload failed: ' + json.error);
+        uploadedImageUrl = await uploadImageFile(imageFile);
       }
 
       const payload = { ...formData, price: Number(formData.price) || 0 };
@@ -100,7 +96,7 @@ function AdminForm() {
       
     } catch (err) {
       console.error(err);
-      alert('An error occurred while saving.');
+      alert(err?.message || 'An error occurred while saving.');
     } finally {
       setIsUploading(false);
     }

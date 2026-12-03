@@ -36,12 +36,12 @@ export async function POST(request) {
           return NextResponse.json({ success: true, imageUrl });
         }
       } catch (imgbbErr) {
-        console.warn('[Upload] ImgBB upload attempt failed, falling back to Railway storage:', imgbbErr.message);
+        console.warn('[Upload] ImgBB upload attempt failed, falling back to GCP backend storage:', imgbbErr.message);
       }
     }
 
-    // 2. Resilient fallback to Railway backend self-hosted /uploads
-    const backendUrl = process.env.NEXT_PUBLIC_API_URL || 'https://agro-fe-production.up.railway.app';
+    // 2. Resilient fallback to GCP backend self-hosted /uploads
+    const backendUrl = process.env.BACKEND_URL || process.env.NEXT_PUBLIC_API_URL || 'http://34.14.168.149';
     const uploadRes = await fetch(`${backendUrl}/api/upload`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -52,8 +52,18 @@ export async function POST(request) {
       signal: AbortSignal.timeout(10000)
     });
 
-    const uploadJson = await uploadRes.json();
-    if (uploadRes.ok && uploadJson.success) {
+    const uploadText = await uploadRes.text();
+    let uploadJson = null;
+    try {
+      uploadJson = JSON.parse(uploadText);
+    } catch {
+      return NextResponse.json({
+        success: false,
+        error: `Backend upload error (${uploadRes.status})`
+      }, { status: 502 });
+    }
+
+    if (uploadRes.ok && uploadJson?.success) {
       console.log('[Upload] Uploaded to backend fallback:', uploadJson.imageUrl);
       return NextResponse.json({ success: true, imageUrl: uploadJson.imageUrl });
     }
